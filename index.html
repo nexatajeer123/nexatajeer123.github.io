@@ -6,7 +6,7 @@
 <title>NEXATAJEER | متجرك الإلكتروني</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;color:#111827;padding-bottom:80px}
+body{background:#f1f5f9;color:#111827}
 .top{background:#f68b1e;color:#fff;text-align:center;padding:9px;font-weight:bold;font-size:14px}
 header{background:#0f172a;color:#fff;padding:16px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:26px;font-weight:bold;color:#facc15}
@@ -14,10 +14,10 @@ header{background:#0f172a;color:#fff;padding:16px;position:sticky;top:0;z-index:
 .search{padding:14px;background:#fff}
 .search input{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:25px;font-size:16px}
 .cats{display:flex;gap:10px;overflow-x:auto;padding:14px;background:#fff}
-.cats span{background:#fff7ed;color:#ea580c;border:1px solid #fed7aa;padding:9px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
+.cats button{background:#fff7ed;color:#ea580c;border:1px solid #fed7aa;padding:9px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
+.cats button.active{background:#f68b1e;color:#fff}
 .hero{margin:16px;background:linear-gradient(135deg,#f68b1e,#dc2626);color:#fff;border-radius:20px;padding:28px 20px;text-align:center}
 .hero h1{font-size:30px;margin-bottom:10px}
-.hero p{line-height:1.8}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);position:relative}
 .card img{width:100%;height:150px;object-fit:cover}
@@ -27,15 +27,21 @@ header{background:#0f172a;color:#fff;padding:16px;position:sticky;top:0;z-index:
 .stars{color:#f59e0b;font-size:14px}
 .price{color:#dc2626;font-size:21px;font-weight:bold;margin-top:8px}
 .old{color:#94a3b8;text-decoration:line-through;font-size:14px}
-.add{width:100%;margin-top:11px;background:#f68b1e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;font-size:15px}
-.buy{width:100%;margin-top:8px;background:#22c55e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;font-size:15px}
+.add,.buy{width:100%;margin-top:9px;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;font-size:15px}
+.add{background:#f68b1e}.buy{background:#22c55e}
+.empty{text-align:center;padding:35px;color:#64748b;font-weight:bold}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
 .feature{background:#fff;border-radius:14px;padding:18px;text-align:center;font-weight:bold}
 #cartBox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
-.cartPanel{background:#fff;position:absolute;bottom:0;right:0;left:0;border-radius:22px 22px 0 0;padding:22px;max-height:82vh;overflow:auto}
-.cartItem{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e5e7eb}
+.cartPanel{background:#fff;position:absolute;bottom:0;right:0;left:0;border-radius:22px 22px 0 0;padding:22px;max-height:90vh;overflow:auto}
+.cartItem{padding:13px 0;border-bottom:1px solid #e5e7eb}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:19px;font-weight:bold}
+.qty b{margin:0 9px;font-size:18px}
+.del{background:#fee2e2;color:#dc2626;border:0;padding:8px 11px;border-radius:9px;font-weight:bold}
+form input,form textarea{width:100%;padding:14px;margin-top:11px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px}
 .total{font-size:22px;font-weight:bold;text-align:center;margin:18px 0;color:#dc2626}
-.order{display:block;text-align:center;background:#22c55e;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-weight:bold;font-size:18px}
+.order{width:100%;background:#22c55e;color:#fff;border:0;padding:16px;border-radius:12px;font-weight:bold;font-size:18px}
 .close{width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;background:#e2e8f0;font-weight:bold}
 footer{text-align:center;padding:24px;color:#64748b}
 </style>
@@ -46,63 +52,83 @@ footer{text-align:center;padding:24px;color:#64748b}
 <div class="logo">NEXATAJEER</div>
 <button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="count">0</span>)</button>
 </header>
-<div class="search"><input placeholder="🔍 قلب على منتج..."></div>
-<div class="cats">
-<span>الكل</span><span>📱 هواتف</span><span>🎧 إلكترونيات</span><span>👟 ملابس</span><span>🏠 المنزل</span><span>💄 الجمال</span><span>🛒 المواد الغذائية</span>
-</div>
-<section class="hero">
-<h1>تخفيضات كبيرة حتى -50%</h1>
-<p>منتجات أصلية، أثمنة مناسبة، وتوصيل سريع حتى لباب دارك</p>
-</section>
+<div class="search"><input id="search" oninput="render()" placeholder="🔍 قلب على منتج..."></div>
+<div class="cats" id="cats"></div>
+<section class="hero"><h1>تخفيضات كبيرة حتى -50%</h1><p>منتجات أصلية، أثمنة مناسبة، وتوصيل سريع حتى لباب دارك</p></section>
 <section class="grid" id="products"></section>
+<div class="empty" id="empty"></div>
 <section class="features">
-<div class="feature">🚚<br>توصيل سريع</div>
-<div class="feature">💵<br>الدفع عند الاستلام</div>
-<div class="feature">✅<br>منتجات مضمونة</div>
-<div class="feature">↩️<br>إرجاع سهل</div>
+<div class="feature">🚚<br>توصيل سريع</div><div class="feature">💵<br>الدفع عند الاستلام</div>
+<div class="feature">✅<br>منتجات مضمونة</div><div class="feature">↩️<br>إرجاع سهل</div>
 </section>
 <footer>© 2026 NEXATAJEER<br>واتساب: 0659734060</footer>
 
-<div id="cartBox">
-<div class="cartPanel">
+<div id="cartBox"><div class="cartPanel">
 <h2>🛒 سلة الطلبيات</h2>
 <div id="items"></div>
+<form>
+<input id="name" placeholder="👤 الاسم الكامل">
+<input id="phone" type="tel" placeholder="📱 رقم الهاتف">
+<input id="city" placeholder="🏙️ المدينة">
+<textarea id="address" placeholder="📍 العنوان الكامل"></textarea>
+</form>
 <div class="total">المجموع: <span id="total">0</span> درهم</div>
-<a class="order" id="wa" href="#" target="_blank">📲 تأكيد الطلب عبر واتساب</a>
+<button class="order" onclick="sendOrder()">📲 تأكيد الطلب عبر واتساب</button>
 <button class="close" onclick="closeCart()">إغلاق</button>
-</div>
-</div>
+</div></div>
 
 <script>
 const products=[
-{name:"سماعات بلوتوث لاسلكية",price:149,old:299,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"},
-{name:"ساعة ذكية رياضية",price:199,old:399,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
-{name:"حذاء رياضي عصري",price:249,old:449,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-{name:"عطر فاخر 100ml",price:179,old:320,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
-{name:"هاتف ذكي 128GB",price:1499,old:1999,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"خلاط كهربائي للمطبخ",price:229,old:379,img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600"},
-{name:"حقيبة ظهر أنيقة",price:159,old:279,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
-{name:"نظارات شمسية",price:89,old:169,img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600"}
+{name:"سماعات بلوتوث لاسلكية",cat:"إلكترونيات",price:149,old:299,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"},
+{name:"ساعة ذكية رياضية",cat:"إلكترونيات",price:199,old:399,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{name:"حذاء رياضي عصري",cat:"ملابس",price:249,old:449,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+{name:"عطر فاخر 100ml",cat:"الجمال",price:179,old:320,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+{name:"هاتف ذكي 128GB",cat:"هواتف",price:1499,old:1999,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
+{name:"خلاط كهربائي للمطبخ",cat:"المنزل",price:229,old:379,img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600"},
+{name:"حقيبة ظهر أنيقة",cat:"ملابس",price:159,old:279,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+{name:"نظارات شمسية",cat:"الجمال",price:89,old:169,img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600"}
 ];
-let cart=[];
-const box=document.getElementById("products");
-products.forEach((p,i)=>{
+let cart={},activeCat="الكل";
+const cats=["الكل",...new Set(products.map(p=>p.cat))];
+document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+function setCat(c){activeCat=c;document.querySelectorAll(".cats button").forEach(b=>b.classList.toggle("active",b.innerText==c));render();}
+function render(){
+let q=document.getElementById("search").value.trim();
+let list=products.map((p,i)=>({...p,i})).filter(p=>(activeCat=="الكل"||p.cat==activeCat)&&p.name.includes(q));
+document.getElementById("products").innerHTML=list.map(p=>{
 let off=Math.round((1-p.price/p.old)*100);
-box.innerHTML+=`<div class="card"><div class="badge">-${off}%</div><img src="${p.img}"><div class="info"><h3>${p.name}</h3><div class="stars">★★★★★ (120)</div><div class="price">${p.price} درهم</div><div class="old">${p.old} درهم</div><button class="add" onclick="add(${i})">🛒 زيد للسلة</button><button class="buy" onclick="buy(${i})">⚡ اشري دابا</button></div></div>`;
-});
-function add(i){cart.push(products[i]);update();alert("تزاد للسلة ✅");}
-function buy(i){cart=[products[i]];update();openCart();}
+return `<div class="card"><div class="badge">-${off}%</div><img src="${p.img}"><div class="info"><h3>${p.name}</h3><div class="stars">★★★★★ (120)</div><div class="price">${p.price} درهم</div><div class="old">${p.old} درهم</div><button class="add" onclick="add(${p.i})">🛒 زيد للسلة</button><button class="buy" onclick="buy(${p.i})">⚡ اشري دابا</button></div></div>`;
+}).join("");
+document.getElementById("empty").innerText=list.length?"":"ما لقينا حتى منتج بهاد الاسم 🔍";
+}
+function add(i){cart[i]=(cart[i]||0)+1;update();alert("تزاد للسلة ✅");}
+function buy(i){cart={};cart[i]=1;update();openCart();}
+function change(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];update();}
+function removeItem(i){delete cart[i];update();}
+function total(){return Object.keys(cart).reduce((s,i)=>s+products[i].price*cart[i],0);}
 function update(){
-document.getElementById("count").innerText=cart.length;
-let total=cart.reduce((s,p)=>s+p.price,0);
-document.getElementById("total").innerText=total;
-document.getElementById("items").innerHTML=cart.length?cart.map(p=>`<div class="cartItem"><span>${p.name}</span><b>${p.price} درهم</b></div>`).join(""):"<p style='text-align:center;padding:20px'>السلة خاوية</p>";
-let text="سلام، بغيت نطلب من NEXATAJEER:%0A"+cart.map(p=>"- "+p.name+" : "+p.price+" درهم").join("%0A")+"%0Aالمجموع: "+total+" درهم";
-document.getElementById("wa").href="https://wa.me/212659734060?text="+text;
+document.getElementById("count").innerText=Object.values(cart).reduce((a,b)=>a+b,0);
+document.getElementById("total").innerText=total();
+let keys=Object.keys(cart);
+document.getElementById("items").innerHTML=keys.length?keys.map(i=>{
+let p=products[i];
+return `<div class="cartItem"><div class="row"><b>${p.name}</b><b>${p.price*cart[i]} درهم</b></div><div class="row" style="margin-top:10px"><div class="qty"><button onclick="change(${i},1)">+</button><b>${cart[i]}</b><button onclick="change(${i},-1)">−</button></div><button class="del" onclick="removeItem(${i})">🗑️ حذف</button></div></div>`;
+}).join(""):"<p style='text-align:center;padding:20px'>السلة خاوية</p>";
+}
+function sendOrder(){
+if(!Object.keys(cart).length)return alert("السلة خاوية، زيد شي منتج أولاً 🛒");
+let name=document.getElementById("name").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let city=document.getElementById("city").value.trim();
+let address=document.getElementById("address").value.trim();
+if(!name||!phone||!city||!address)return alert("عمّر الاسم والهاتف والمدينة والعنوان أولاً ✍️");
+let lines=Object.keys(cart).map(i=>"- "+products[i].name+" × "+cart[i]+" : "+(products[i].price*cart[i])+" درهم");
+let text="سلام، طلب جديد من NEXATAJEER 🛒\n\nالاسم: "+name+"\nالهاتف: "+phone+"\nالمدينة: "+city+"\nالعنوان: "+address+"\n\nالمنتجات:\n"+lines.join("\n")+"\n\nالمجموع: "+total()+" درهم";
+window.open("https://wa.me/212659734060?text="+encodeURIComponent(text),"_blank");
 }
 function openCart(){document.getElementById("cartBox").style.display="block";}
 function closeCart(){document.getElementById("cartBox").style.display="none";}
-update();
+render();update();
 </script>
 </body>
 </html>
