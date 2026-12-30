@@ -1,63 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="ar" dir="rtl"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXATAJEER | متجرك الإلكتروني</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;color:#111827}
-.top{background:#f68b1e;color:#fff;text-align:center;padding:9px;font-weight:bold;font-size:14px}
-header{background:#0f172a;color:#fff;padding:16px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:bold;color:#facc15}
-.cartBtn{background:#22c55e;color:#fff;border:0;padding:11px 16px;border-radius:25px;font-weight:bold;font-size:16px}
-.search{padding:14px;background:#fff}
-.search input{width:100%;padding:14px;border:2px solid #e2e8f0;border-radius:25px;font-size:16px}
-.cats{display:flex;gap:10px;overflow-x:auto;padding:14px;background:#fff}
-.cats button{background:#fff7ed;color:#ea580c;border:1px solid #fed7aa;padding:9px 16px;border-radius:20px;white-space:nowrap;font-weight:bold}
-.cats button.active{background:#f68b1e;color:#fff}
-.hero{margin:16px;border-radius:20px;padding:34px 20px;text-align:center;color:#fff;transition:.5s;min-height:170px}
-.hero h1{font-size:30px;margin-bottom:10px}
-.dots{text-align:center;margin-top:14px}
-.dots span{display:inline-block;width:9px;height:9px;background:rgba(255,255,255,.55);border-radius:50%;margin:0 4px}
-.dots span.on{background:#fff;width:24px;border-radius:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);position:relative}
-.card img{width:100%;height:150px;object-fit:cover}
-.badge{position:absolute;top:10px;right:10px;background:#dc2626;color:#fff;padding:5px 9px;border-radius:12px;font-weight:bold;font-size:13px;z-index:2}
-.info{padding:13px}
-.info h3{font-size:16px;margin-bottom:7px;min-height:40px}
-.stars{color:#f59e0b;font-size:14px}
-.price{color:#dc2626;font-size:21px;font-weight:bold;margin-top:8px}
-.old{color:#94a3b8;text-decoration:line-through;font-size:14px}
-.add,.buy{width:100%;margin-top:9px;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;font-size:15px}
-.add{background:#f68b1e}.buy{background:#22c55e}
-.empty{text-align:center;padding:35px;color:#64748b;font-weight:bold}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
-.feature{background:#fff;border-radius:14px;padding:18px;text-align:center;font-weight:bold}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20}
-.panel{background:#fff;position:absolute;bottom:0;right:0;left:0;border-radius:22px 22px 0 0;padding:22px;max-height:92vh;overflow:auto}
-.panel img.big{width:100%;height:260px;object-fit:cover;border-radius:16px}
-.desc{color:#475569;line-height:1.8;margin:12px 0}
-.cartItem{padding:13px 0;border-bottom:1px solid #e5e7eb}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.qty button{width:34px;height:34px;border:0;border-radius:50%;background:#f68b1e;color:#fff;font-size:19px;font-weight:bold}
-.qty b{margin:0 9px;font-size:18px}
-.del{background:#fee2e2;color:#dc2626;border:0;padding:8px 11px;border-radius:9px;font-weight:bold}
-form input,form textarea{width:100%;padding:14px;margin-top:11px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px}
-.promo{display:flex;gap:8px;margin-top:14px}
-.promo input{flex:1;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;text-transform:uppercase}
-.promo button{background:#0f172a;color:#fff;border:0;padding:0 18px;border-radius:12px;font-weight:bold}
-.bill{background:#f8fafc;border-radius:14px;padding:15px;margin-top:15px;line-height:2}
-.bill .row{font-size:16px}
-.bill .final{font-size:21px;font-weight:bold;color:#dc2626;border-top:1px dashed #cbd5e1;padding-top:8px}
-.free{color:#16a34a;font-weight:bold}
-.order{width:100%;background:#22c55e;color:#fff;border:0;padding:16px;border-radius:12px;font-weight:bold;font-size:18px;margin-top:15px}
-.close{width:100%;margin-top:10px;padding:13px;border:0;border-radius:12px;background:#e2e8f0;font-weight:bold}
-footer{text-align:center;padding:24px;color:#64748b}
-</style>
-</head>
-<body>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXATAJEER</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
 <div class="top">🚚 توصيل لجميع مدن المغرب | 💵 الدفع عند الاستلام</div>
 <header>
 <div class="logo">NEXATAJEER</div>
@@ -69,20 +16,17 @@ footer{text-align:center;padding:24px;color:#64748b}
 <section class="grid" id="products"></section>
 <div class="empty" id="empty"></div>
 <section class="features">
-<div class="feature">🚚<br>توصيل سريع</div><div class="feature">💵<br>الدفع عند الاستلام</div>
-<div class="feature">✅<br>منتجات مضمونة</div><div class="feature">↩️<br>إرجاع سهل</div>
+<div class="feature">🚚<br>توصيل سريع</div>
+<div class="feature">💵<br>الدفع عند الاستلام</div>
+<div class="feature">✅<br>منتجات مضمونة</div>
+<div class="feature">↩️<br>إرجاع سهل</div>
 </section>
 <footer>© 2026 NEXATAJEER<br>واتساب: 0659734060</footer>
-
 <div class="modal" id="detailBox"><div class="panel" id="detail"></div></div>
-
 <div class="modal" id="cartBox"><div class="panel">
 <h2>🛒 سلة الطلبيات</h2>
 <div id="items"></div>
-<div class="promo">
-<input id="promo" placeholder="🎟️ كود التخفيض">
-<button onclick="applyPromo()">تطبيق</button>
-</div>
+<div class="promo"><input id="promo" placeholder="🎟️ كود التخفيض"><button onclick="applyPromo()">تطبيق</button></div>
 <div id="promoMsg"></div>
 <form>
 <input id="name" placeholder="👤 الاسم الكامل">
@@ -94,25 +38,5 @@ footer{text-align:center;padding:24px;color:#64748b}
 <button class="order" onclick="sendOrder()">📲 تأكيد الطلب عبر واتساب</button>
 <button class="close" onclick="closeBox('cartBox')">إغلاق</button>
 </div></div>
-
-<script>
-const products=[
-{name:"سماعات بلوتوث لاسلكية",cat:"إلكترونيات",price:149,old:299,desc:"صوت نقي وباس قوي، بطارية كتدوم حتى 30 ساعة، مقاومة للعرق ومريحة في الأذن طوال النهار.",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600"},
-{name:"ساعة ذكية رياضية",cat:"إلكترونيات",price:199,old:399,desc:"شاشة كبيرة وواضحة، كتقيس نبض القلب والخطوات والنوم، وكتوصلك بإشعارات الهاتف.",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
-{name:"حذاء رياضي عصري",cat:"ملابس",price:249,old:449,desc:"خفيف ومريح للمشي والجري، نعل مرن كيمتص الصدمات، وتصميم عصري كيليق مع كلشي.",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
-{name:"عطر فاخر 100ml",cat:"الجمال",price:179,old:320,desc:"ريحة فاخرة كتدوم طوال النهار، مناسب للرجال والنساء، في قارورة أنيقة 100ml.",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
-{name:"هاتف ذكي 128GB",cat:"هواتف",price:1499,old:1999,desc:"ذاكرة 128GB، كاميرا واضحة، بطارية كبيرة وشاشة سريعة، مع ضمان سنة.",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
-{name:"خلاط كهربائي للمطبخ",cat:"المنزل",price:229,old:379,desc:"محرك قوي كيخلط العصائر والشوربات في ثواني، ساهل في التنظيف وكيتحمل الاستعمال اليومي.",img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600"},
-{name:"حقيبة ظهر أنيقة",cat:"ملابس",price:159,old:279,desc:"جيوب كثيرة للهاتف والحاسوب، خامة مقاومة للماء، ومريحة على الظهر.",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
-{name:"نظارات شمسية",cat:"الجمال",price:89,old:169,desc:"حماية من أشعة الشمس UV400، إطار خفيف وتصميم عصري كيليق مع جميع الوجوه.",img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600"}
-];
-const slides=[
-{t:"تخفيضات كبيرة حتى -50%",s:"منتجات أصلية وأثمنة مناسبة حتى لباب دارك",bg:"linear-gradient(135deg,#f68b1e,#dc2626)"},
-{t:"🚚 التوصيل مجاني فوق 300 درهم",s:"اطلب دابا وخلّص غير ملي يوصلك الطلب",bg:"linear-gradient(135deg,#16a34a,#0f766e)"},
-{t:"🎟️ كود NEXA10 = -10%",s:"استعمل الكود في السلة وربح تخفيض إضافي",bg:"linear-gradient(135deg,#7c3aed,#db2777)"}
-];
-let cart={},activeCat="الكل",promoOff=0,slide=0;
-function showSlide(){
-let h=document.getElementById("hero"),s=slides[slide];
-h.style.background=s.bg;
-h.innerHTML=`<h1>${s.t}</h
+<script src="script.js"></script>
+</body></html>
